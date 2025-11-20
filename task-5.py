@@ -1,0 +1,16 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("sales.csv")
+product_sales = df.groupby("Product")["Sales"].sum()
+product_sales.plot(kind="bar")
+plt.xlabel("Product")
+plt.ylabel("Total Sales")
+plt.title("Sales by Product")
+plt.show()
+df["Date"] = pd.to_datetime(df["Date"])
+monthly_sales = df.groupby(df["Date"].dt.to_period("M"))["Sales"].sum()
+monthly_sales.plot(kind="line")
+plt.xlabel("Month")
+plt.ylabel("Total Sales")
+plt.title("Monthly Sales Trend")
+plt.show()
